@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nhoque do Creitinho | Nhoques Caseiros</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo-creitinho">
+        <span class="logo-icone">🍝</span>
+        <div>
+            <span class="logo-pequeno">Nhoque do</span>
+            <strong>Creitinho<span>.</span></strong>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
+
+    <a href="#cardapio" class="btn-menu">Fazer pedido</a>
+</header>
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+        <span class="etiqueta">FEITO COM CARINHO</span>
+
+        <h1>
+            O sabor de casa<br>
+            em cada <span>pedacinho.</span>
+        </h1>
+
+        <p>
+            Nhoques caseiros preparados com carinho
+            para deixar sua refeição ainda mais especial.
+        </p>
+
+        <a href="#cardapio" class="botao">
+            Conheça nosso cardápio
+        </a>
+    </div>
+
+</section>
+
+<section class="cardapio" id="cardapio">
+
+    <div class="titulo">
+        <span>NOSSAS DELÍCIAS</span>
+        <h2>Escolha seu nhoque</h2>
+        <p>Preparados especialmente para você.</p>
+    </div>
+
+    <div class="produtos">
+
+        <div class="produto">
+
+            <div class="foto foto-recheado">
+                <span>MAIS ESPECIAL</span>
+            </div>
+
+            <div class="produto-info">
+
+                <h3>Nhoque Recheado</h3>
+
+                <p>
+                    Uma deliciosa opção artesanal
+                    com recheio especial.
+                </p>
+
+                <div class="preco">R$ 15,00</div>
+                <small>Embalagem de 400g</small>
+
+                <div class="seletor-quantidade">
+
+                    <button onclick="alterarQuantidade('recheado', -1)">
+                        −
+                    </button>
+
+                    <span id="qtd-recheado">1</span>
+
+                    <button onclick="alterarQuantidade('recheado', 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <button onclick="adicionarSelecionado('recheado', 'Nhoque Recheado', 15)">
+                    Adicionar ao pedido
+                </button>
+
+            </div>
+        </div>
+
+        <div class="produto">
+
+            <div class="foto foto-tradicional">
+                <span>TRADICIONAL</span>
+            </div>
+
+            <div class="produto-info">
+
+                <h3>Nhoque Tradicional</h3>
+
+                <p>
+                    Sabor caseiro e aquele gostinho
+                    especial de comida feita em casa.
+                </p>
+
+                <div class="preco">R$ 23,50</div>
+                <small>Embalagem de 800g</small>
+
+                <div class="seletor-quantidade">
+
+                    <button onclick="alterarQuantidade('tradicional', -1)">
+                        −
+                    </button>
+
+                    <span id="qtd-tradicional">1</span>
+
+                    <button onclick="alterarQuantidade('tradicional', 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <button onclick="adicionarSelecionado('tradicional', 'Nhoque Tradicional', 23.50)">
+                    Adicionar ao pedido
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="sobre" id="sobre">
+
+    <span>NOSSA ESSÊNCIA</span>
+
+    <h2>Feito em casa, com carinho.</h2>
+
+    <p>
+        Acreditamos que uma boa refeição começa
+        com dedicação, cuidado e muito sabor.
+        Por isso, preparamos nossos nhoques
+        com aquele toque especial de casa.
+    </p>
+
+</section>
+
+<section class="pedido">
+
+    <h2>Já escolheu o seu?</h2>
+
+    <p>Monte seu pedido e envie pelo WhatsApp.</p>
+
+    <div id="carrinho">
+        <p>Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="total" id="total">
+        Total: R$ 0,00
+    </div>
+
+    <button class="finalizar" onclick="finalizarPedido()">
+        Finalizar pedido pelo WhatsApp
+    </button>
+
+</section>
+
+<footer>
+
+    <h2>Nhoque do Creitinho<span>.</span></h2>
+
+    <p>Nhoques caseiros feitos com carinho.</p>
+
+    <small>
+        © 2026 Nhoque do Creitinho. Todos os direitos reservados.
+    </small>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
