@@ -539,3 +539,15 @@ footer small {
 .logo-creitinho strong span {
     color: #fffaf0;
 }
+.logo-imagem {
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .logo-imagem {
+        width: 160px;
+    }
+}
