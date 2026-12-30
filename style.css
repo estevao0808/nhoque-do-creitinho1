@@ -92,3 +92,17 @@ nav a:hover {
 }
 
 .hero h
+
+.seletor-quantidade button {
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.seletor-quantidade button .simbolo-quantidade {
+    display: block;
+    font-size: 26px;
+    line-height: 1;
+    transform: translateY(-2px);
+}
