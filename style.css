@@ -551,3 +551,15 @@ footer small {
         width: 160px;
     }
 }
+
+/* Centralizar os botões + e - */
+.controle-quantidade button,
+.quantidade button,
+.quantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    text-align: center;
+}
