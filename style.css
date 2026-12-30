@@ -194,6 +194,7 @@ nav a:hover {
     position: absolute;
     top: 15px;
     left: 15px;
+    z-index: 2;
     background: #c43b27;
     color: white;
     padding: 8px 12px;
