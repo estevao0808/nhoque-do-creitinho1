@@ -7,19 +7,25 @@
 
     <title>Nhoque do Cleitinho | Nhoques Caseiros</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- CSS ATUALIZADO -->
+    <link rel="stylesheet" href="./style.css?v=3">
+
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
+
 <header>
 
     <div class="logo-creitinho">
+
         <img
             src="263d97b4-ac70-478b-bebb-d991246591c2.jpg"
             alt="Nhoque do Cleitinho"
             class="logo-imagem"
         >
+
     </div>
 
     <nav>
@@ -34,13 +40,16 @@
 
 </header>
 
+
 <!-- INÍCIO -->
 
 <section class="hero" id="inicio">
 
     <div class="hero-content">
 
-        <span class="etiqueta">FEITO COM CARINHO</span>
+        <span class="etiqueta">
+            FEITO COM CARINHO
+        </span>
 
         <h1>
             O sabor de casa<br>
@@ -60,6 +69,7 @@
 
 </section>
 
+
 <!-- CARDÁPIO -->
 
 <section class="cardapio" id="cardapio">
@@ -70,11 +80,15 @@
 
         <h2>Escolha seu nhoque</h2>
 
-        <p>Preparados especialmente para você.</p>
+        <p>
+            Preparados especialmente para você.
+        </p>
 
     </div>
 
+
     <div class="produtos">
+
 
         <!-- CALABRESA -->
 
@@ -86,38 +100,51 @@
 
             <div class="produto-info">
 
-                <h3>Nhoque Recheado de Calabresa</h3>
+                <h3>
+                    Nhoque Recheado de Calabresa
+                </h3>
 
                 <p>
                     Nhoque artesanal recheado
                     com deliciosa calabresa.
                 </p>
 
-                <div class="preco">R$ 15,00</div>
+                <div class="preco">
+                    R$ 15,00
+                </div>
 
-                <small>Embalagem de 400g</small>
+                <small>
+                    Embalagem de 400g
+                </small>
 
                 <div class="seletor-quantidade">
 
-                    <button onclick="alterarQuantidade('calabresa', -1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('calabresa', -1)">
                         −
                     </button>
 
                     <span id="qtd-calabresa">1</span>
 
-                    <button onclick="alterarQuantidade('calabresa', 1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('calabresa', 1)">
                         +
                     </button>
 
                 </div>
 
-                <button onclick="adicionarSelecionado('calabresa', 'Nhoque Recheado de Calabresa', 15)">
+                <button
+                    type="button"
+                    onclick="adicionarSelecionado('calabresa', 'Nhoque Recheado de Calabresa', 15)">
                     Adicionar ao pedido
                 </button>
 
             </div>
 
         </div>
+
 
         <!-- MUSSARELA -->
 
@@ -129,38 +156,51 @@
 
             <div class="produto-info">
 
-                <h3>Nhoque Recheado de Mussarela</h3>
+                <h3>
+                    Nhoque Recheado de Mussarela
+                </h3>
 
                 <p>
                     Nhoque caseiro recheado
                     com mussarela deliciosa.
                 </p>
 
-                <div class="preco">R$ 15,00</div>
+                <div class="preco">
+                    R$ 15,00
+                </div>
 
-                <small>Embalagem de 400g</small>
+                <small>
+                    Embalagem de 400g
+                </small>
 
                 <div class="seletor-quantidade">
 
-                    <button onclick="alterarQuantidade('mussarela', -1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('mussarela', -1)">
                         −
                     </button>
 
                     <span id="qtd-mussarela">1</span>
 
-                    <button onclick="alterarQuantidade('mussarela', 1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('mussarela', 1)">
                         +
                     </button>
 
                 </div>
 
-                <button onclick="adicionarSelecionado('mussarela', 'Nhoque Recheado de Mussarela', 15)">
+                <button
+                    type="button"
+                    onclick="adicionarSelecionado('mussarela', 'Nhoque Recheado de Mussarela', 15)">
                     Adicionar ao pedido
                 </button>
 
             </div>
 
         </div>
+
 
         <!-- TRADICIONAL -->
 
@@ -172,32 +212,44 @@
 
             <div class="produto-info">
 
-                <h3>Nhoque Tradicional</h3>
+                <h3>
+                    Nhoque Tradicional
+                </h3>
 
                 <p>
                     Sabor caseiro e aquele gostinho
                     especial de comida feita em casa.
                 </p>
 
-                <div class="preco">R$ 25,00</div>
+                <div class="preco">
+                    R$ 25,00
+                </div>
 
-                <small>Embalagem de 800g</small>
+                <small>
+                    Embalagem de 800g
+                </small>
 
                 <div class="seletor-quantidade">
 
-                    <button onclick="alterarQuantidade('tradicional', -1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('tradicional', -1)">
                         −
                     </button>
 
                     <span id="qtd-tradicional">1</span>
 
-                    <button onclick="alterarQuantidade('tradicional', 1)">
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade('tradicional', 1)">
                         +
                     </button>
 
                 </div>
 
-                <button onclick="adicionarSelecionado('tradicional', 'Nhoque Tradicional', 25)">
+                <button
+                    type="button"
+                    onclick="adicionarSelecionado('tradicional', 'Nhoque Tradicional', 25)">
                     Adicionar ao pedido
                 </button>
 
@@ -209,13 +261,16 @@
 
 </section>
 
+
 <!-- SOBRE -->
 
 <section class="sobre" id="sobre">
 
     <span>NOSSA ESSÊNCIA</span>
 
-    <h2>Feito em casa, com carinho.</h2>
+    <h2>
+        Feito em casa, com carinho.
+    </h2>
 
     <p>
         Acreditamos que uma boa refeição começa
@@ -227,13 +282,18 @@
 
 </section>
 
+
 <!-- PEDIDOS -->
 
 <section class="pedido" id="pedido">
 
-    <h2>Já escolheu o seu?</h2>
+    <h2>
+        Já escolheu o seu?
+    </h2>
 
-    <p>Monte seu pedido e envie pelo WhatsApp.</p>
+    <p>
+        Monte seu pedido e envie pelo WhatsApp.
+    </p>
 
     <div id="carrinho">
         <p>Seu carrinho está vazio.</p>
@@ -243,19 +303,27 @@
         Total: R$ 0,00
     </div>
 
-    <button class="finalizar" onclick="finalizarPedido()">
+    <button
+        type="button"
+        class="finalizar"
+        onclick="finalizarPedido()">
         Finalizar pedido pelo WhatsApp
     </button>
 
 </section>
 
+
 <!-- RODAPÉ -->
 
 <footer>
 
-    <h2>Nhoque do Cleitinho<span>.</span></h2>
+    <h2>
+        Nhoque do Cleitinho<span>.</span>
+    </h2>
 
-    <p>Nhoques caseiros feitos com carinho.</p>
+    <p>
+        Nhoques caseiros feitos com carinho.
+    </p>
 
     <small>
         © 2026 Nhoque do Cleitinho.
@@ -264,7 +332,10 @@
 
 </footer>
 
-<script src="script.js"></script>
+
+<!-- JAVASCRIPT -->
+
+<script src="./script.js"></script>
 
 </body>
 </html>
