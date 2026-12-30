@@ -172,8 +172,14 @@ nav a:hover {
 
 /* FOTOS DOS NHOQUES */
 
-.foto-recheado {
-    background-image: url("https://izekesillatok.hu/uploads/recipe/33/gnocchi-hussal-toltve-fekvo-1x1.webp");
+.foto-calabresa {
+    background-image: url("./NOME-EXATO-DA-CALABRESA.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.foto-mussarela {
+    background-image: url("./NOME-EXATO-DA-MUSSARELA.jpg");
     background-size: cover;
     background-position: center;
 }
