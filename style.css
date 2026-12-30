@@ -563,3 +563,20 @@ footer small {
     line-height: 1;
     text-align: center;
 }
+/* Centralizar + e - */
+button {
+    box-sizing: border-box;
+}
+
+.controle-quantidade button,
+.quantidade button,
+.quantity button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    text-indent: 0 !important;
+    transform: none !important;
+}
+
