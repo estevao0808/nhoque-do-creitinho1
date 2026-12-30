@@ -72,6 +72,7 @@ nav a:hover {
 
     background-size: cover;
     background-position: center;
+
     display: flex;
     align-items: center;
     padding: 60px 8%;
@@ -91,18 +92,465 @@ nav a:hover {
     font-weight: bold;
 }
 
-.hero h
-
-.seletor-quantidade button {
-    display: grid !important;
-    place-items: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    line-height: 1.12;
+    margin: 25px 0;
 }
 
-.seletor-quantidade button .simbolo-quantidade {
-    display: block;
+.hero h1 span {
+    color: #e5ae50;
+}
+
+.hero p {
+    color: #eee0d5;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 470px;
+}
+
+.botao {
+    display: inline-block;
+    background: #c43b27;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #e5ae50;
+    color: #35150f;
+}
+
+/* CARDÁPIO */
+
+.cardapio {
+    padding: 85px 7%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo h2 {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.titulo p {
+    color: #806f65;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.produto {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(70, 35, 20, 0.09);
+    transition: 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-6px);
+}
+
+.foto {
+    height: 230px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* FOTOS DOS NHOQUES */
+
+.foto-recheado {
+    background-image: url("https://izekesillatok.hu/uploads/recipe/33/gnocchi-hussal-toltve-fekvo-1x1.webp");
+    background-size: cover;
+    background-position: center;
+}
+
+.foto-tradicional {
+    background-image: url("https://cloudfront-us-east-1.images.arcpublishing.com/artear/IBWQM6I4BNBLXIHXEI45SKTQ74.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.foto span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #c43b27;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.produto-info {
+    padding: 25px;
+}
+
+.produto-info h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.produto-info p {
+    color: #806f65;
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.preco {
     font-size: 26px;
-    line-height: 1;
-    transform: translateY(-2px);
+    font-weight: bold;
+    color: #b62e20;
+    margin-top: 20px;
+}
+
+.produto-info small {
+    display: block;
+    color: #8d8179;
+    margin-top: 5px;
+}
+
+.produto-info button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    background: #35150f;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.produto-info button:hover {
+    background: #c43b27;
+}
+
+/* SOBRE */
+
+.sobre {
+    background: #35150f;
+    color: white;
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.sobre h2 {
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+.sobre p {
+    max-width: 600px;
+    margin: auto;
+    color: #e6d5ca;
+    line-height: 1.8;
+}
+
+/* PEDIDOS */
+
+.pedido {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.pedido h2 {
+    font-size: 32px;
+}
+
+.pedido > p {
+    color: #806f65;
+    margin: 15px 0 30px;
+}
+
+#carrinho {
+    max-width: 550px;
+    margin: 25px auto;
+    text-align: left;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item-carrinho button {
+    border: none;
+    background: #c43b27;
+    color: white;
+    border-radius: 5px;
+    padding: 5px 9px;
+}
+
+.total {
+    font-weight: bold;
+    font-size: 21px;
+    margin: 20px;
+}
+
+.finalizar {
+    background: #198b4c;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 17px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.finalizar:hover {
+    background: #116c39;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #25100c;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    margin: 12px 0;
+    color: #d5c2b6;
+}
+
+footer small {
+    color: #a99589;
+}
+
+/* NOTIFICAÇÃO MUGANGO */
+
+#mugango-toast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -25px);
+
+    width: calc(100% - 32px);
+    max-width: 390px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: #35150f;
+    color: white;
+    padding: 19px;
+    border-radius: 16px;
+
+    border: 1px solid rgba(229, 174, 80, 0.45);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s;
+}
+
+#mugango-toast.toast-visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+#mugango-toast.toast-saindo {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+}
+
+.toast-icone {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e5ae50;
+    color: #35150f;
+
+    border-radius: 50%;
+
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.toast-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.toast-conteudo strong {
+    color: #e5ae50;
+    font-size: 15px;
+}
+
+.toast-mensagem {
+    font-size: 13px;
+    color: white;
+}
+
+.toast-conteudo small {
+    font-size: 11px;
+    color: #d8bdb0;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .hero {
+        min-height: 480px;
+        text-align: center;
+        justify-content: center;
+        padding: 45px 20px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h2 {
+        font-size: 28px;
+    }
+
+    .foto {
+        height: 210px;
+    }
+
+    #mugango-toast {
+        top: 15px;
+        padding: 15px;
+    }
+}
+
+/* QUANTIDADE ORIGINAL */
+
+.seletor-quantidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 18px 0;
+}
+
+.seletor-quantidade button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e5ae50;
+    border-radius: 10px;
+    background: #35150f;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.seletor-quantidade span {
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* LOGO ORIGINAL */
+
+.logo-creitinho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Georgia, serif;
+}
+
+.logo-icone {
+    font-size: 42px;
+    background: #e5ae50;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-creitinho div {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-pequeno {
+    color: #fffaf0;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.logo-creitinho strong {
+    color: #e5ae50;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo-creitinho strong span {
+    color: #fffaf0;
+}
+
+.logo-imagem {
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .logo-imagem {
+        width: 160px;
+    }
 }
