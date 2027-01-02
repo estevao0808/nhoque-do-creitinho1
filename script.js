@@ -1,10 +1,34 @@
-// CARRINHO DE COMPRAS
+
+// ======================================
+// NHOQUE DO CLEITINHO - CARRINHO
+// ======================================
 
 let carrinho = [];
 let toastTimer;
 let toastSaidaTimer;
 
-// QUANTIDADE DE CADA PRODUTO
+const LIMITE_QUANTIDADE = 99;
+
+// CATÁLOGO OFICIAL DOS PRODUTOS
+
+const produtos = {
+    calabresa: {
+        nome: "Nhoque Recheado de Calabresa",
+        preco: 15
+    },
+
+    mussarela: {
+        nome: "Nhoque Recheado de Mussarela",
+        preco: 15
+    },
+
+    tradicional: {
+        nome: "Nhoque Tradicional",
+        preco: 25
+    }
+};
+
+// QUANTIDADES
 
 let quantidades = {
     calabresa: 1,
@@ -12,11 +36,21 @@ let quantidades = {
     tradicional: 1
 };
 
+// FORMATAÇÃO DE PREÇO
+
+function formatarPreco(valor) {
+    return valor.toFixed(2).replace(".", ",");
+}
+
 // ALTERAR QUANTIDADE
 
 function alterarQuantidade(tipo, valor) {
 
-    if (!(tipo in quantidades)) {
+    if (!Object.prototype.hasOwnProperty.call(quantidades, tipo)) {
+        return;
+    }
+
+    if (!Number.isInteger(valor)) {
         return;
     }
 
@@ -26,49 +60,71 @@ function alterarQuantidade(tipo, valor) {
         quantidades[tipo] = 1;
     }
 
-    document.getElementById(
-        "qtd-" + tipo
-    ).textContent = quantidades[tipo];
+    if (quantidades[tipo] > LIMITE_QUANTIDADE) {
+        quantidades[tipo] = LIMITE_QUANTIDADE;
+    }
+
+    const elemento = document.getElementById("qtd-" + tipo);
+
+    if (elemento) {
+        elemento.textContent = quantidades[tipo];
+    }
 }
 
-// ADICIONAR PRODUTO AO CARRINHO
+// ADICIONAR PRODUTO
 
-function adicionarSelecionado(tipo, nome, preco) {
+function adicionarSelecionado(tipo) {
 
-    if (!(tipo in quantidades)) {
+    if (!Object.prototype.hasOwnProperty.call(produtos, tipo)) {
         return;
     }
 
-    let quantidade = quantidades[tipo];
+    const produto = produtos[tipo];
+    const quantidade = quantidades[tipo];
+
+    if (
+        !Number.isInteger(quantidade) ||
+        quantidade < 1 ||
+        quantidade > LIMITE_QUANTIDADE
+    ) {
+        alert("Quantidade inválida.");
+        return;
+    }
 
     let item = carrinho.find(
-        produto => produto.nome === nome
+        produtoCarrinho => produtoCarrinho.tipo === tipo
     );
 
     if (item) {
+
+        if (item.quantidade + quantidade > LIMITE_QUANTIDADE) {
+            alert("Limite de 99 unidades por produto.");
+            return;
+        }
+
         item.quantidade += quantidade;
+
     } else {
+
         carrinho.push({
-            nome: nome,
-            preco: preco,
+            tipo: tipo,
             quantidade: quantidade
         });
+
     }
 
     atualizarCarrinho();
 
     mostrarNotificacao(
-        quantidade + "x " + nome
+        quantidade + "x " + produto.nome
     );
 }
 
-// NOTIFICAÇÃO DE PRODUTO ADICIONADO
+// NOTIFICAÇÃO
 
 function mostrarNotificacao(nome) {
 
-    let toast = document.getElementById(
-        "mugango-toast"
-    );
+    let toast = document.getElementById("mugango-toast");
 
     if (!toast) {
 
@@ -88,9 +144,7 @@ function mostrarNotificacao(nome) {
         document.body.appendChild(toast);
     }
 
-    toast.querySelector(
-        ".toast-mensagem"
-    ).textContent =
+    toast.querySelector(".toast-mensagem").textContent =
         nome + " foi adicionado com sucesso.";
 
     clearTimeout(toastTimer);
@@ -107,32 +161,39 @@ function mostrarNotificacao(nome) {
         toast.classList.add("toast-saindo");
 
         toastSaidaTimer = setTimeout(() => {
+
             toast.classList.remove(
                 "toast-visivel",
                 "toast-saindo"
             );
+
         }, 400);
 
     }, 3500);
 }
 
-// REMOVER PRODUTO DO CARRINHO
+// REMOVER PRODUTO
 
 function remover(nome) {
 
-    let item = carrinho.find(
-        produto => produto.nome === nome
+    const item = carrinho.find(
+        produtoCarrinho =>
+            produtos[produtoCarrinho.tipo].nome === nome
     );
 
-    if (item) {
+    if (!item) {
+        return;
+    }
 
-        item.quantidade--;
+    item.quantidade--;
 
-        if (item.quantidade <= 0) {
-            carrinho = carrinho.filter(
-                produto => produto.nome !== nome
-            );
-        }
+    if (item.quantidade <= 0) {
+
+        carrinho = carrinho.filter(
+            produtoCarrinho =>
+                produtoCarrinho.tipo !== item.tipo
+        );
+
     }
 
     atualizarCarrinho();
@@ -142,76 +203,83 @@ function remover(nome) {
 
 function atualizarCarrinho() {
 
-    let area = document.getElementById("carrinho");
-    let totalArea = document.getElementById("total");
+    const area = document.getElementById("carrinho");
+    const totalArea = document.getElementById("total");
+
+    if (!area || !totalArea) {
+        return;
+    }
 
     area.innerHTML = "";
 
     let total = 0;
 
     if (carrinho.length === 0) {
-        area.innerHTML =
-            "<p>Seu carrinho está vazio.</p>";
+
+        area.innerHTML = "<p>Seu carrinho está vazio.</p>";
+
     }
 
     carrinho.forEach(item => {
 
-        let subtotal = item.preco * item.quantidade;
+        const produto = produtos[item.tipo];
+
+        if (!produto) {
+            return;
+        }
+
+        const subtotal = produto.preco * item.quantidade;
 
         total += subtotal;
 
-        let div = document.createElement("div");
+        const div = document.createElement("div");
         div.className = "item-carrinho";
 
-        let descricao = document.createElement("div");
+        const descricao = document.createElement("div");
 
-        let titulo = document.createElement("strong");
-        titulo.textContent = item.nome;
+        const titulo = document.createElement("strong");
+        titulo.textContent = produto.nome;
 
-        let detalhes = document.createElement("span");
+        const detalhes = document.createElement("span");
 
         detalhes.textContent =
             item.quantidade +
             " unidade(s) - R$ " +
-            subtotal.toFixed(2).replace(".", ",");
+            formatarPreco(subtotal);
 
         descricao.appendChild(titulo);
-        descricao.appendChild(
-            document.createElement("br")
-        );
+        descricao.appendChild(document.createElement("br"));
         descricao.appendChild(detalhes);
 
-        let botao = document.createElement("button");
+        const botao = document.createElement("button");
 
         botao.type = "button";
         botao.textContent = "Remover";
 
         botao.addEventListener("click", () => {
-            remover(item.nome);
+            remover(produto.nome);
         });
 
         div.appendChild(descricao);
         div.appendChild(botao);
 
         area.appendChild(div);
+
     });
 
     totalArea.textContent =
-        "Total: R$ " +
-        total.toFixed(2).replace(".", ",");
+        "Total: R$ " + formatarPreco(total);
 }
 
-// FINALIZAR PEDIDO PELO WHATSAPP
+// FINALIZAR PEDIDO
 
 function finalizarPedido() {
 
     if (carrinho.length === 0) {
 
-        alert(
-            "Adicione algum produto ao pedido primeiro!"
-        );
-
+        alert("Adicione algum produto ao pedido primeiro!");
         return;
+
     }
 
     let mensagem =
@@ -219,33 +287,48 @@ function finalizarPedido() {
 
     let total = 0;
 
-    carrinho.forEach(item => {
+    for (const item of carrinho) {
 
-        let subtotal = item.preco * item.quantidade;
+        const produto = produtos[item.tipo];
+
+        if (
+            !produto ||
+            !Number.isInteger(item.quantidade) ||
+            item.quantidade < 1 ||
+            item.quantidade > LIMITE_QUANTIDADE
+        ) {
+
+            alert("O carrinho possui um item inválido.");
+            return;
+
+        }
+
+        const subtotal = produto.preco * item.quantidade;
 
         total += subtotal;
 
         mensagem +=
-            item.nome + "\n" +
+            produto.nome + "\n" +
             "Quantidade: " + item.quantidade + "\n" +
             "Subtotal: R$ " +
-            subtotal.toFixed(2).replace(".", ",") +
+            formatarPreco(subtotal) +
             "\n\n";
-    });
+
+    }
 
     mensagem +=
-        "Total: R$ " +
-        total.toFixed(2).replace(".", ",");
+        "Total: R$ " + formatarPreco(total);
 
-    // NÚMERO DO WHATSAPP
+    // WHATSAPP
 
-    let telefone = "5535999393677";
+    const telefone = "5535999393677";
 
-    let link =
+    const link =
         "https://api.whatsapp.com/send?phone=" +
         telefone +
         "&text=" +
         encodeURIComponent(mensagem);
 
-    window.open(link, "_blank");
+    window.open(link, "_blank", "noopener,noreferrer");
+
 }
